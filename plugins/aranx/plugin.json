@@ -1,0 +1,39 @@
+{
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "name": "aranx",
+    "version": "0.1.0",
+    "description": "Plan, steer, and edit the SEO articles that Aranx writes and publishes for your websites.",
+    "author": {
+        "name": "Aranx",
+        "url": "https://aranx.com"
+    },
+    "homepage": "https://docs.aranx.com/api-reference/v1/connect-an-ai-agent",
+    "license": "Apache-2.0",
+    "keywords": ["seo", "blog", "content", "articles", "keywords", "shopify"],
+    "extensions": {
+        "com.openai": {
+            "interface": {
+                "displayName": "Aranx",
+                "shortDescription": "Plan and edit SEO articles",
+                "longDescription": "Aranx writes and publishes SEO blog articles for your websites. Use this plugin to read your content plan, find article ideas with search volume and difficulty, plan a keyword with instructions, links, and Shopify products, change the publication schedule, and edit articles that Aranx wrote. The plugin acts with your Aranx role on each website. When you connect it, you choose read only or read and write, and all websites or some. It cannot manage billing, API keys, or team members. Paid keyword searches need write access and have a daily limit per website. Its skill tells the assistant to ask you before any change that reaches your live site, cannot be undone, or costs money: publishing, scheduling, deleting, pushing an edit, editing an article on an API connection, changing publication days, and paid searches.",
+                "developerName": "Aranx",
+                "category": "Productivity",
+                "capabilities": ["Read", "Write"],
+                "websiteURL": "https://aranx.com",
+                "supportURL": "https://docs.aranx.com",
+                "privacyPolicyURL": "https://aranx.com/privacy",
+                "termsOfServiceURL": "https://aranx.com/terms",
+                "defaultPrompt": [
+                    "Show the articles Aranx plans to publish on my website in the next two weeks.",
+                    "Find five article ideas for my website that are not in the plan yet.",
+                    "Fix the meta description of my latest Aranx article and push it to my CMS."
+                ],
+                "brandColor": "#E85853",
+                "composerIcon": "./assets/icon.svg",
+                "composerIconDark": "./assets/icon-dark.svg",
+                "logo": "./assets/logo.png",
+                "logoDark": "./assets/icon-dark.svg"
+            }
+        }
+    }
+}

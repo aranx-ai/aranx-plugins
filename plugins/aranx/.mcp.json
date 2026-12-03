@@ -1,0 +1,9 @@
+{
+    "mcpServers": {
+        "aranx": {
+            "type": "http",
+            "url": "https://api.aranx.com/api/mcp",
+            "bearer_token_env_var": "ARANX_API_KEY"
+        }
+    }
+}

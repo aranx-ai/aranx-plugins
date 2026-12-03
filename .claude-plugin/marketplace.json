@@ -1,0 +1,18 @@
+{
+    "name": "aranx",
+    "owner": {
+        "name": "Aranx",
+        "email": "support@aranx.com",
+        "url": "https://aranx.com"
+    },
+    "description": "The Aranx plugin: plan, steer, and edit the SEO articles that Aranx writes and publishes for your websites.",
+    "plugins": [
+        {
+            "name": "aranx",
+            "source": "./plugins/aranx",
+            "description": "Plan, steer, and edit the SEO articles that Aranx writes and publishes for your websites.",
+            "category": "productivity",
+            "tags": ["seo", "blog", "content", "mcp"]
+        }
+    ]
+}
