@@ -1,10 +1,10 @@
 # Aranx plugin
 
 Aranx writes and publishes SEO blog articles for your websites. This plugin
-connects Claude, ChatGPT, and Codex to your Aranx account. Use it to read your
-content plan, find article ideas with search volume and difficulty, plan an
-article with instructions, links, and Shopify products, change the publication
-days, and edit the articles Aranx wrote.
+connects Claude, ChatGPT, Codex, Grok, Cursor, and Muse Code to your Aranx
+account. Use it to read your content plan, find article ideas with search volume and
+difficulty, plan an article with instructions, links, and Shopify products,
+change the publication days, and edit the articles Aranx wrote.
 
 It holds two things:
 

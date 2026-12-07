@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Needs the Aranx MCP server (https://api.aranx.com/api/mcp) or the REST API (https://api.aranx.com/v1), with an OAuth connection or an Aranx API key.
 metadata:
   author: aranx
-  version: '0.1.0'
+  version: '0.2.0'
 ---
 
 # Aranx
@@ -62,19 +62,20 @@ Load the reference files when the task needs them:
 
 ## Rules that always apply
 
-- Confirm before any tool that is destructive, open-world, or paid. In
-  `tools/list`, that is `destructiveHint: true` or `openWorldHint: true`;
-  paid tools say "paid" in their description. Show what will change and
-  wait for a clear yes.
-- Also confirm before these tools. Their effects are delayed, reach the
-  live site later, or cannot be undone, and their hints do not all say so:
-  `set_publishing_method`, `publish_local_articles` (it publishes many
-  articles at once), `schedule_article`, `reschedule_article`,
-  `unschedule_article`, `set_article_draft`, `keep_cms_version`,
-  `use_aranx_version`, `send_article_webhook`, `resend_webhook_delivery`,
-  `send_test_webhook`, `retry_research`,
-  `search_keyword_ideas`, and `update_schedule` (paused or
-  `publicationDays`).
+- Confirm before a change that reaches the live site, cannot be undone,
+  or uses a paid search. Show what will change and wait for a clear yes.
+  These tools always need it: `publish_article`, `unpublish_article`,
+  `delete_article`, `set_article_draft`, `schedule_article`,
+  `reschedule_article`, `unschedule_article`, `repush_article`,
+  `publish_local_articles`, `set_publishing_method`, `keep_cms_version`,
+  `use_aranx_version`, `restore_article_sync_version`,
+  `send_article_webhook`, `resend_webhook_delivery`, `send_test_webhook`,
+  `delete_keyword`, `rename_keyword`, `remove_competitor`,
+  `remove_customer_profile`, `retry_research`, `search_keyword_ideas`, and
+  `update_schedule` (paused or `publicationDays`).
+- Every other write changes only Aranx data. Its `destructiveHint: true`
+  means it replaces a value. When the user asked for that exact change,
+  the request is the confirmation.
 - `update_keyword` has `openWorldHint: true` because Aranx reads the page
   title of each new link. Confirm it only when `steering.links` adds a URL
   the keyword does not have yet. Other changes to a planned keyword need

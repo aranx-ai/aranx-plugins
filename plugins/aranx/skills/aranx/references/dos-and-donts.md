@@ -2,11 +2,11 @@
 
 ## Safety
 
-- Do ask for a clear yes before any destructive, open-world, or paid tool,
-  and before the tools that SKILL.md names: publishing, scheduling, drafts,
-  CMS conflict choices, webhook sends, research retries, paid searches,
-  and every `update_schedule`. Say what changes on the live site and how to
-  undo it.
+- Do ask for a clear yes before the tools that SKILL.md names: publishing,
+  scheduling, drafts, deletes, CMS conflict choices, webhook sends,
+  research retries, paid searches, and every `update_schedule`. Say what
+  changes on the live site and how to undo it. A write that only changes
+  Aranx data needs no second yes when the user asked for that change.
 - Do ask before `update_article` on an API connection with webhooks on: the
   receiver can apply the edit at once.
 - Do offer `unpublish_article` before `delete_article`. A delete removes the

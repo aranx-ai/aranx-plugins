@@ -1,0 +1,27 @@
+{
+    "name": "aranx",
+    "version": "0.2.0",
+    "description": "Plan, steer, and edit the SEO articles that Aranx writes and publishes for your websites.",
+    "author": {
+        "name": "Aranx",
+        "email": "support@aranx.com",
+        "url": "https://aranx.com"
+    },
+    "homepage": "https://docs.aranx.com/api-reference/v1/connect-an-ai-agent",
+    "repository": "https://github.com/aranx-ai/aranx-plugins",
+    "license": "Apache-2.0",
+    "keywords": [
+        "aranx",
+        "aranx seo",
+        "aranx articles",
+        "aranx content plan"
+    ],
+    "logo": "assets/logo.png",
+    "skills": "./skills/",
+    "mcpServers": {
+        "aranx": {
+            "type": "http",
+            "url": "https://api.aranx.com/api/mcp"
+        }
+    }
+}

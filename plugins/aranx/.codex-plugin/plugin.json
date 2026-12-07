@@ -1,9 +1,10 @@
 {
     "name": "aranx",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Plan, steer, and edit the SEO articles that Aranx writes and publishes for your websites.",
     "author": {
         "name": "Aranx",
+        "email": "support@aranx.com",
         "url": "https://aranx.com"
     },
     "homepage": "https://docs.aranx.com/api-reference/v1/connect-an-ai-agent",
@@ -14,12 +15,15 @@
     "interface": {
         "displayName": "Aranx",
         "shortDescription": "Plan and edit SEO articles",
-        "longDescription": "Aranx writes and publishes SEO blog articles for your websites. Use this plugin to read your content plan, find article ideas with search volume and difficulty, plan a keyword with instructions, links, and Shopify products, change the publication schedule, and edit articles that Aranx wrote. The plugin acts with your Aranx role on each website. When you connect it, you choose read only or read and write, and all websites or some. It cannot manage billing, API keys, or team members. Paid keyword searches need write access and have a daily limit per website. Its skill tells the assistant to ask you before any change that reaches your live site, cannot be undone, or costs money: publishing, scheduling, deleting, pushing an edit, editing an article on an API connection, changing publication days, and paid searches.",
+        "longDescription": "Aranx runs the blog of a business for search traffic: it researches keywords, writes SEO articles, and publishes them to your WordPress, Shopify, Webflow, or Wix store or your custom site on a schedule. This plugin connects ChatGPT and Codex to your Aranx account. Read the content plan, find article ideas with search volume and difficulty, plan an article with instructions, links, and Shopify products, change the publication days, and read, edit, publish, or unpublish the articles Aranx wrote.\n\nIt is for people who already run a blog with Aranx: store owners, marketers, and agencies. You need an Aranx account with at least one website.\n\nWhen you connect, you choose read only or read and write, and all your websites or some. The plugin acts with your Aranx role on each website. It cannot manage billing, API keys, or team members. Live keyword searches need write access and have a daily limit per website. The assistant asks you before a change that reaches your live site or cannot be undone.",
         "developerName": "Aranx",
-        "category": "Productivity",
-        "capabilities": ["Read", "Write"],
+        "category": "Business & Operations",
+        "capabilities": [
+            "Read",
+            "Write"
+        ],
         "websiteURL": "https://aranx.com",
-        "supportURL": "https://docs.aranx.com",
+        "supportURL": "https://docs.aranx.com/support",
         "privacyPolicyURL": "https://aranx.com/privacy",
         "termsOfServiceURL": "https://aranx.com/terms",
         "defaultPrompt": [
@@ -28,6 +32,7 @@
             "Fix the meta description of my latest Aranx article and push it to my CMS."
         ],
         "brandColor": "#E85853",
+        "brandColorDark": "#E85853",
         "composerIcon": "./assets/icon.svg",
         "composerIconDark": "./assets/icon-dark.svg",
         "logo": "./assets/logo.png",
