@@ -9,7 +9,7 @@
     "plugins": [
         {
             "name": "aranx",
-            "source": "./plugins/aranx",
+            "source": "./plugins/aranx-claude",
             "description": "Plan, steer, and edit the SEO articles that Aranx writes and publishes for your websites.",
             "category": "productivity",
             "tags": ["seo", "blog", "content", "mcp"]

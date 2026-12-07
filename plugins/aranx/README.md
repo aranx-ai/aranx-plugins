@@ -34,6 +34,7 @@ Then run `/mcp`, select **aranx**, and sign in to Aranx.
 Open **Settings**, then **Connectors**, and add a custom connector with the
 URL `https://api.aranx.com/api/mcp`. Claude opens the Aranx sign-in page.
 
+<!-- claude-folder: omit -->
 ### ChatGPT and Codex
 
 Copy this folder to `~/.codex/plugins/aranx`, then add it to
@@ -57,6 +58,8 @@ Restart the ChatGPT desktop app and install **Aranx** from the Plugins
 Directory, or run `/plugins` in Codex CLI. Codex can also send an Aranx API
 key that you set in the `ARANX_API_KEY` environment variable (`.mcp.json`).
 
+<!-- /claude-folder: omit -->
+
 ## What the plugin runs and sends
 
 - The plugin runs no code on your computer: no hooks, scripts, or commands.
@@ -68,12 +71,15 @@ key that you set in the `ARANX_API_KEY` environment variable (`.mcp.json`).
 - Disconnect at any time under **Connected apps** on
   <https://app.aranx.com/accounts/api-keys>.
 
+<!-- claude-folder: omit -->
 | File | Read by |
 | --- | --- |
 | `.claude-plugin/plugin.json` | Claude Code |
 | `plugin.json`, `mcp.json` | Agent Plugins hosts such as ChatGPT |
 | `.codex-plugin/plugin.json`, `.mcp.json` | Codex |
 | `skills/aranx/` | Every host |
+
+<!-- /claude-folder: omit -->
 
 ## Support
 

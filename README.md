@@ -1,9 +1,10 @@
 # Aranx plugins
 
 The public marketplace of the Aranx plugin. Aranx writes and publishes SEO
-blog articles for your websites. The plugin in `plugins/aranx` connects Claude,
-ChatGPT, and Codex to your Aranx account through the Aranx MCP server and adds
-the `aranx` skill.
+blog articles for your websites. The plugin connects Claude, ChatGPT, Codex,
+and other agents to your Aranx account through the Aranx MCP server and adds
+the `aranx` skill. Claude Code installs `plugins/aranx-claude`. The other
+hosts read `plugins/aranx`.
 
 ## Install in Claude Code
 
