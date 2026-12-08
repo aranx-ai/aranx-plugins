@@ -1,6 +1,6 @@
 {
     "name": "aranx",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "Plan, steer, and edit the SEO articles that Aranx writes and publishes for your websites.",
     "author": {
         "name": "Aranx",
@@ -33,9 +33,9 @@
         ],
         "brandColor": "#E85853",
         "brandColorDark": "#E85853",
-        "composerIcon": "./assets/icon.svg",
-        "composerIconDark": "./assets/icon-dark.svg",
+        "composerIcon": "./assets/logo.png",
+        "composerIconDark": "./assets/logo.png",
         "logo": "./assets/logo.png",
-        "logoDark": "./assets/icon-dark.svg"
+        "logoDark": "./assets/logo.png"
     }
 }

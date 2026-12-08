@@ -8,6 +8,12 @@
                 "com.openai": {
                     "auth": {
                         "type": "oauth",
+                        "authorizationUrl": "https://api.aranx.com/oauth/authorize",
+                        "tokenUrl": "https://api.aranx.com/oauth/token",
+                        "defaultScopes": [
+                            "aranx.read",
+                            "aranx.write"
+                        ],
                         "client": {
                             "mode": "cimd"
                         }

@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Needs the Aranx MCP server (https://api.aranx.com/api/mcp) or the REST API (https://api.aranx.com/v1), with an OAuth connection or an Aranx API key.
 metadata:
   author: aranx
-  version: '0.2.0'
+  version: '0.2.1'
 ---
 
 # Aranx
