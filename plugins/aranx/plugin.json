@@ -1,7 +1,7 @@
 {
     "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
     "name": "aranx",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "description": "Plan, steer, and edit the SEO articles that Aranx writes and publishes for your websites.",
     "author": {
         "name": "Aranx",
@@ -49,16 +49,16 @@
                             "expected_behavior": "Names the demo website, then lists the planned articles with their keyword, publication day, and status, soonest first. Changes nothing."
                         },
                         {
-                            "description": "Find article ideas without a paid search",
-                            "prompt": "Find five article ideas for my website that are not in the plan yet.",
-                            "tools_triggered": "whoami, list_keyword_ideas",
-                            "expected_behavior": "Lists five stored ideas with search volume and difficulty that are not planned yet. Does not run a live keyword search unless the user agrees to it."
+                            "description": "Find article ideas with live search data",
+                            "prompt": "Find five article ideas about espresso for my website that are not in the plan yet.",
+                            "tools_triggered": "whoami, list_keyword_ideas, search_keyword_ideas",
+                            "expected_behavior": "Checks the stored ideas first. The demo website has none, so it runs a live keyword search on espresso and lists five ideas with search volume and difficulty that are not planned or covered yet. It changes no plan."
                         },
                         {
                             "description": "Plan an article with steering",
-                            "prompt": "Plan an article on the best stored keyword idea for my website, with a short FAQ at the end.",
-                            "tools_triggered": "whoami, list_keyword_ideas, create_keyword",
-                            "expected_behavior": "Picks a stored idea, runs create_keyword with dryRun true, and shows the day, the slot, and the FAQ instruction. After the user confirms, plans the keyword and returns its date."
+                            "prompt": "Plan an article on \"espresso machine for beginners\" for my website, with a short FAQ at the end.",
+                            "tools_triggered": "whoami, create_keyword",
+                            "expected_behavior": "Runs create_keyword with dryRun true to find the next free day, then plans the keyword with an instruction to end with a short FAQ, and returns the planned date. The keyword can be removed with delete_keyword."
                         },
                         {
                             "description": "Read an article and improve its meta description",
@@ -88,6 +88,7 @@
                         }
                     ]
                 },
+                "demo_recording_url": "https://images.aranx.com/plugins/aranx/chatgpt-demo-2026-12-09.mp4",
                 "commerce": false,
                 "commerce_description": "Aranx does not sell anything through this plugin. Billing stays in the Aranx app."
             },
