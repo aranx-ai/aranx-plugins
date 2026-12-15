@@ -91,7 +91,11 @@ or from the user instead.
 1. `get_article` with `format: "markdown"` (the default). Keep the `etag`.
 2. Change only what the user asked. Keep image URLs in the body to keep the
    images. Keep the other blocks as they are: unchanged blocks keep their
-   hidden formatting.
+   hidden formatting. A block keeps its citations while its text and the
+   headings above it stay, also when it moves. A changed or repeated block
+   loses them: mark it again with `data-aranx-source="<id>"` (a `sources`
+   id from `get_article`). A source with `passageStatus: "orphaned"` lost
+   every passage: mark one again or tell the user.
 3. Show the user the change (a short before and after) when it touches the
    body.
 4. On an API connection (`platform.cmsType` is `API`) with webhooks on, the
@@ -132,3 +136,19 @@ happen and how to undo it, and wait for a clear yes.
 3. `update_schedule` with `publicationDays` (ISO weekdays, 1 is Monday)
    and/or `paused`. The answer reports `moved`.
 4. Tell the user how many keywords moved.
+
+## 9. Review changed sources
+
+Aranx re-reads article sources on a schedule and never edits the article.
+
+1. `list_articles` with `sourceReview: true` lists the articles with a
+   finding. `sourceReviewCount` counts the sources.
+2. `get_article_source_checks`. Each source with `check.reviewRequired`
+   has a `findingId`, a `status`, a `quoteStatus`, and `evidence`.
+3. Compare `evidence.before` and `evidence.after` with the passages that
+   cite the source in `get_article`. Propose an edit, or a new source, and
+   wait for a clear yes. Then `update_article` (section 6).
+4. `review_article_source` with the `findingId`. A 409 means a newer check
+   replaced it: read the checks again.
+5. `recheck_article_source` reads a source again within minutes. Each read
+   counts toward 10,000 checks per website and UTC month.

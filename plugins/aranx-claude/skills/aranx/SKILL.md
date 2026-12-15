@@ -48,8 +48,12 @@ the user asked within their permissions.
 | Remove a planned article | `delete_keyword` (asks first, cannot be undone) |
 | Pick Shopify products | `get_catalog_status`, `list_collections`, `list_products`, `get_product` |
 | Read articles | `list_articles`, then `get_article` |
+| Add an article the user wrote, or move a post from another blog | `create_article` with `dryRun: true`, then again without it (ask first unless `status` is `local`). The body must be in the website's `contentLanguage` |
 | Edit an article | `get_article`, `update_article` with the etag, then `repush_article` when `cms.pendingPush` is true |
+| Name the author of an article | `list_authors`, then `update_article` with `authorId` (`null` removes it). API connections get the author; WordPress, Shopify, Webflow, and Wix pushes do not send it |
+| Add, rename, or remove an author | `create_author`, `update_author` with the etag, `delete_author` (ask first: its articles lose the author) |
 | Check a CMS push | `get_publish_status` |
+| Fix sources that changed | `list_articles` with `sourceReview: true`, `get_article_source_checks`, then `review_article_source` once the article is right |
 | Publish, unpublish, delete | `publish_article`, `unpublish_article`, `delete_article` (ask first) |
 
 Load the reference files when the task needs them:
@@ -64,7 +68,8 @@ Load the reference files when the task needs them:
 
 - Confirm before a change that reaches the live site, cannot be undone,
   or uses a paid search. Show what will change and wait for a clear yes.
-  These tools always need it: `publish_article`, `unpublish_article`,
+  These tools always need it: `create_article` (unless `status` is
+  `local`), `publish_article`, `unpublish_article`,
   `delete_article`, `set_article_draft`, `schedule_article`,
   `reschedule_article`, `unschedule_article`, `repush_article`,
   `publish_local_articles`, `set_publishing_method`, `keep_cms_version`,

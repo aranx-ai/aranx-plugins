@@ -11,7 +11,7 @@ Rules:
 - Follow the hint. It names the tool or the field to fix.
 - Never retry a 4xx error with the same input. Fix the input first.
 - Retry a 429 only after the seconds in `Retry-After`. A daily budget
-  waits until 00:00 UTC.
+  waits until 00:00 UTC, and the monthly create limit until `resetsAt`.
 - Retry a 500 or 503 at most twice, with a pause. Then report the
   `requestId` to the user. A 500 after an edit can mean the edit was
   saved: read the resource before you send it again.
@@ -43,6 +43,7 @@ Rules:
 | `article_busy` | 409 | A publish or sync writes the article now | Wait a few seconds, then read and retry |
 | `article_changed` | 409 | The article changed during an edit without `ifMatch` | Read it again and send the etag as `ifMatch` |
 | `article_trashed` | 409 | The article is in the trash | Ask the user whether to restore it first |
+| `source_finding_stale` | 409 | A newer source check replaced the finding you reviewed | Read `get_article_source_checks` again and review the new `findingId` |
 | `slug_taken` | 409 | Another article has this slug | Pick another slug |
 | `context_run_active` | 409 | Research on the website runs now | Wait for it, then retry |
 | `idempotency_in_progress` | 409 | The same Idempotency-Key still runs | Wait, then retry with the same key |
@@ -54,5 +55,8 @@ Rules:
 | `unsupported_content` | 422 | The body has scripts, iframes, or unsafe URLs | Remove that markup |
 | `idempotency_key_reused` | 422 | The Idempotency-Key was used with another body | Use a new key |
 | `rate_limited` | 429 | Too many requests or paid calls in a minute | Wait for `Retry-After`; do not loop |
+| `monthly_create_limit` | 429 | The website created 5,000 articles from supplied content this UTC month. Dry runs and refused calls do not count. | Tell the user; send the rest after `resetsAt` |
+| `monthly_image_limit` | 429 | The images copied for those articles this UTC month reach 20 GB, or this article's images would pass it. `limit` and `used` are bytes. `errors` lists images that also failed to download. | Tell the user; send it with fewer images, or after `resetsAt` |
+| `monthly_source_check_limit` | 429 | The website used its 10,000 source checks this UTC month | Tell the user; checks resume after `resetsAt` |
 | `internal_error` | 500 | Aranx failed | Retry later; report the `requestId` |
 | `provider_unavailable` | 503 | A data provider did not answer | Retry in a minute; over REST, with a new `Idempotency-Key`, and the search is paid again |

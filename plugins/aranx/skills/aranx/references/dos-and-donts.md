@@ -33,6 +33,13 @@
 
 - Do keep the user's voice. Change only the sentences the user asked about.
 - Do keep image URLs in the body when you edit an article.
+- Do send the sources you used with `create_article` or `update_article`
+  (`sources`, and `data-aranx-source="<key>"` on each passage a source
+  supports). Do not invent a source, a URL, or a quote. `sources` on
+  `update_article` replaces the list the API added: send every source the
+  article keeps. A source you leave out loses its citations for good, so
+  keep the marked body you sent. A `data-source` attribute is the site's
+  own and cites nothing.
 - Do read the article again after a 412 and apply the change to the new
   version. Do not overwrite another person's edit.
 - Do ask about a disclosure when the user adds affiliate or sponsored links.
