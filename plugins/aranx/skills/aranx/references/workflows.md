@@ -91,7 +91,7 @@ or from the user instead.
 1. `get_article` with `format: "markdown"` (the default). Keep the `etag`.
 2. Change only what the user asked. Keep image URLs and unchanged blocks to preserve images and hidden formatting.
    Citations follow a moved block if its text and headings stay the same. Mark changed or repeated blocks again with `data-aranx-source="<id>"` using a `sources` id from `get_article`. For `passageStatus: "orphaned"`, mark a passage again or tell the user.
-   Before removing cited text, read `get_article_sources` and call `preview_article_update` with the edit. Show lost facts and unchecked sentences. Use the preview etag to save. A 404 can mean grounding is off. Never use an update to test an edit.
+   If `get_article` returns `hasGrounding: false`, skip the grounding tools. Otherwise, read `get_article_sources` and call `preview_article_update` before removing cited text. Show lost facts and unchecked sentences. Use the preview etag to save. If preview returns 404, read the article again. Never use an update to test an edit.
 3. Show the user the change (a short before and after) when it touches the
    body.
 4. On an API connection (`platform.cmsType` is `API`) with webhooks on, the

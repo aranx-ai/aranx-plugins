@@ -49,7 +49,7 @@ the user asked within their permissions.
 | Pick Shopify products | `get_catalog_status`, `list_collections`, `list_products`, `get_product` |
 | Read articles | `list_articles`, then `get_article` |
 | Add an article the user wrote, or move a post from another blog | `create_article` with `dryRun: true`, then again without it (ask first unless `status` is `local`). The body must be in the website's `contentLanguage` |
-| Edit an article | Check `get_article_sources` and `preview_article_update` before removing cited text. `get_article`, `update_article` with the etag, then `repush_article` when `cms.pendingPush` is true |
+| Edit an article | Read `get_article`. If `hasGrounding` is true, check `get_article_sources` and preview citation changes. Call `update_article` with the etag, then `repush_article` when `cms.pendingPush` is true |
 | Name the author of an article | `list_authors`, then `update_article` with `authorId` (`null` removes it). API connections get the author; WordPress, Shopify, Webflow, and Wix pushes do not send it |
 | Add, rename, or remove an author | `create_author`, `update_author` with the etag, `delete_author` (ask first: its articles lose the author) |
 | Check a CMS push | `get_publish_status` |
@@ -93,7 +93,7 @@ Load the reference files when the task needs them:
   `publish_article`.
 - Run `create_keyword` with `dryRun: true` first. Show the user the day,
   the slot, the warnings, and the steering. Then plan it for real.
-- Before removing cited text, use `get_article_sources` and `preview_article_update`. Review lost citations and unchecked sentences in `groundingDiff`. Apply the same fields with the preview `etag` as `ifMatch`.
+- If `get_article` returns `hasGrounding: true`, read `get_article_sources` before editing. Use `preview_article_update` before removing cited text. Review lost citations and unchecked sentences in `groundingDiff`. Apply the same fields with the preview `etag` as `ifMatch`.
 - Otherwise, `update_article` needs the etag from `get_article` as `ifMatch`.
 - `update_keyword` replaces every link in `steering.links`. Start from `get_keyword` and send its etag as `ifMatch`.
 - Use only IDs that a tool returned in this session: website, keyword,
